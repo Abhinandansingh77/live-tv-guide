@@ -1,0 +1,25 @@
+/* Montserrat (SIL Open Font License) and a subset of Tabler Icons (MIT), bundled so the prototype works offline. */
+@font-face { font-family: 'Montserrat'; font-weight: 400; font-style: normal; font-display: swap; src: url('montserrat-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-weight: 600; font-style: normal; font-display: swap; src: url('montserrat-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-weight: 700; font-style: normal; font-display: swap; src: url('montserrat-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'tabler-icons'; font-style: normal; font-weight: 400; src: url('icons.woff2') format('woff2'); }
+.ti { font-family: 'tabler-icons' !important; font-style: normal; font-weight: normal; font-variant: normal; text-transform: none; line-height: 1; -webkit-font-smoothing: antialiased; display: inline-block; }
+.ti-ball-football:before { content: "\ee06"; }
+.ti-news:before { content: "\eafd"; }
+.ti-device-tv:before { content: "\ea8d"; }
+.ti-movie:before { content: "\eafa"; }
+.ti-mood-kid:before { content: "\ec03"; }
+.ti-music:before { content: "\eafc"; }
+.ti-coffee:before { content: "\ef0e"; }
+.ti-user-check:before { content: "\eb49"; }
+.ti-history:before { content: "\ebea"; }
+.ti-list:before { content: "\eb6b"; }
+.ti-lock:before { content: "\eae2"; }
+.ti-circle-check:before { content: "\ea67"; }
+.ti-alert-circle:before { content: "\ea05"; }
+.ti-refresh:before { content: "\eb13"; }
+.ti-square:before { content: "\eb2c"; }
+.ti-square-check:before { content: "\eb28"; }
+.ti-check:before { content: "\ea5e"; }
+.ti-chevron-right:before { content: "\ea61"; }
+.ti-player-play:before { content: "\ed46"; }

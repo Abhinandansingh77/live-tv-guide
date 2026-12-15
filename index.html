@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live TV guide prototype</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="viewport">
+  <div id="stage" aria-live="polite">
+    <!-- Live video stand-in: seen full screen when the guide is closed -->
+    <div id="video"><div class="video-scene"></div></div>
+
+    <div id="guide" class="loading">
+      <!-- Hero art of the focused program -->
+      <div class="hero"><div class="hero-img a"></div><div class="hero-img b"></div><div class="hero-shade"></div></div>
+
+      <header id="topbar">
+        <div class="brand"><span class="brand-mark" aria-hidden="true"></span>TV Guide<span class="date"></span></div>
+        <div class="tb-right">
+          <div id="now-watching"></div>
+          <div id="clock"></div>
+        </div>
+      </header>
+
+      <section id="detail"></section>
+
+      <section id="foryou">
+        <h2 class="section-label">Live now for you</h2>
+        <div class="fy-viewport"><div class="fy-track"></div></div>
+      </section>
+
+      <nav id="chips" aria-label="Filter channels"><div class="chip-track"></div></nav>
+
+      <section id="grid">
+        <div class="grid-head">
+          <div class="day-label">Today</div>
+          <div class="time-viewport"><div class="time-track"></div></div>
+        </div>
+        <div class="now-line"><span></span></div>
+        <div class="focus-ring"></div>
+        <div class="rows-viewport"><div class="rows"></div></div>
+        <div class="empty-state"></div>
+        <div class="toast"></div>
+      </section>
+
+      <div id="skeleton"></div>
+      <div id="sheet"></div>
+    </div>
+
+    <div id="osd"></div>
+    <div id="error"></div>
+  </div>
+</div>
+
+<div id="legend">
+  <div class="legend-title">Remote</div>
+  <div><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> D-pad</div>
+  <div><kbd>Enter</kbd> OK</div>
+  <div><kbd>Esc</kbd> / <kbd>Backspace</kbd> Back</div>
+  <div class="legend-hint"><kbd>H</kbd> hide this</div>
+</div>
+
+<script src="data.js"></script>
+<script src="images.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
