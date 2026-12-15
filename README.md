@@ -55,3 +55,16 @@ No build step. Any static host works:
 - No catch-up TV, so the live column is the guide's left edge
 - OK on a future program tunes to that channel now (reminders are out of scope)
 - The video behind the guide is a stand-in animation
+
+## Direct links to each screen
+
+Add `?screen=` to the address to open a screen directly (useful for screenshots or importing into Figma). Add `&legend=0` to hide the key legend. A linked screen holds still until a key is pressed.
+
+| Screen | Link |
+|---|---|
+| Full-screen player | `?screen=player` |
+| Guide, scrolled into Sports | `?screen=grid` |
+| Filters focused | `?screen=filters` |
+| Locked channel sheet | `?screen=locked` |
+| Empty filter | `?screen=empty` |
+| Playback error | `?screen=error` |

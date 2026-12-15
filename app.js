@@ -350,7 +350,7 @@
         </div>
       </div>`;
     el.classList.add('show');
-    if (!refreshOnly) { clearTimeout(osdTimer); osdTimer = setTimeout(hideOSD, OSD_MS); }
+    if (!refreshOnly && !(SCREEN === 'player' && S.holdOSD !== false)) { clearTimeout(osdTimer); osdTimer = setTimeout(hideOSD, OSD_MS); }
   }
   function hideOSD() { clearTimeout(osdTimer); $('#osd').classList.remove('show'); }
   function renderVideo() { $('.video-scene').style.backgroundImage = art(S.playing, liveProgram(S.playing), 'full'); }
@@ -464,6 +464,7 @@
       if (k === 'ok' || k === 'back' || t - pressStart < 400 || t - lastMove < 125) return;
     }
     lastMove = t;
+    S.holdOSD = false;
     const h = handlers[S.mode]; if (!h) return;
     const before = S.mode;
     h(k);
@@ -494,10 +495,36 @@
     $('#skeleton').innerHTML = b.map(([x, y, w, h]) => `<div class="sk" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"></div>`).join('');
   }
 
+  /* ---------- direct links to a screen (for design hand-off and screenshots) ----------
+     ?screen=player | grid | filters | locked | empty | error    &legend=0 hides the key legend
+     A linked screen holds still: the player keeps its details on screen. */
+  const params = new URLSearchParams(location.search);
+  const SCREEN = params.get('screen');
+  if (params.get('legend') === '0') $('#legend').classList.add('hidden');
+  function openScreen(name) {
+    if (name === 'player') { const x = S.fyItems[0]; play(x.c, x.p); clearTimeout(osdTimer); return; }
+    if (name === 'filters') { toChips(); S.chip = CHIPS.findIndex((c) => c.id === 'sports'); applyGenre('sports'); }
+    else if (name === 'grid') { applyGenre('sports'); toGrid(); S.row = 2; S.prog = programAt(S.list[2], now()); }
+    else if (name === 'locked') {
+      applyGenre('sports'); toGrid();
+      S.row = S.list.findIndex((c) => !c.owned); S.prog = programAt(S.list[S.row], now());
+      tune(S.list[S.row], S.prog);
+    }
+    else if (name === 'empty') { S.mine = true; applyGenre('music'); toChips(); S.chip = CHIPS.findIndex((c) => c.id === 'music'); S.mode = 'empty'; }
+    else if (name === 'error') {
+      const ch = E.channels.find((c) => c.failsOnce); applyGenre('recent'); toGrid();
+      S.row = S.list.indexOf(ch); S.prog = programAt(ch, now()); tune(ch, S.prog);
+    }
+    detailKey = null; renderAll();
+  }
+
   S.list = listFor(S.genre);
   buildTimeHeader(); buildSkeleton();
   S.fyItems = buildForYou(); renderForYou();
   renderVideo(); renderTopbar(); renderAll();
-  setTimeout(() => { guide.classList.remove('loading'); S.mode = 'foryou'; detailKey = null; renderAll(); }, 900);
+  setTimeout(() => {
+    guide.classList.remove('loading'); S.mode = 'foryou'; detailKey = null; renderAll();
+    if (SCREEN) openScreen(SCREEN);
+  }, SCREEN ? 0 : 900);
   setInterval(tick, 15000);
 })();
